@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Korean in 90 Days — Audio</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, printed-workbook. IDEA the book's own audio page. PICTURE the big round play disc.
+   COLOUR paper white / ink black, one Korean-flag red accent. TYPE Noto Serif KR titles, Noto Sans KR body. LAYOUT one column, now-playing card on top, track list below. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5b5b5b,#a9a9a9);--line:light-dark(#d9d9d9,#333);--card:light-dark(#f3f3f3,#1c1c1c);--acc:#cd2e3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:640px;margin:0 auto;padding:22px 18px 60px}
+</style></head><body><div class="wrap">
+<style>
+header{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.logo{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font:900 15px "Noto Sans KR";flex:none}
+header h1{font:700 21px/1.15 "Noto Serif KR",serif;margin:0}header p{margin:2px 0 0;color:var(--mut);font-size:13.5px}
+</style>
+<header><div class="logo">한</div><div><h1>Learn Korean in 90 Days</h1><p>Audio companion · scan any QR in your book</p></div></header>
+
+<style>
+.now{margin:20px 0 26px;background:var(--card);border-radius:18px;padding:22px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.disc{width:96px;height:96px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;position:relative}
+.disc:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.disc svg{width:40px;height:40px}
+.disc.on::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid var(--acc);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{opacity:1;transform:scale(.95)}to{opacity:0;transform:scale(1.12)}}
+.kick{font-size:13px;font-weight:700;color:var(--acc);margin:0}
+.now h2{font:700 24px/1.15 "Noto Serif KR",serif;margin:2px 0 8px;text-wrap:balance}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink)}
+.time{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px;font-variant-numeric:tabular-nums}
+.ctl{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.ctl button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 14px "Noto Sans KR";cursor:pointer}
+.ctl button:focus-visible{outline:3px solid var(--acc)}
+.tip{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--mut)}
+@media(max-width:420px){.now{grid-template-columns:1fr;justify-items:center;text-align:center}.now .info{width:100%}}
+</style>
+<section class="now" id="now" aria-live="polite">
+ <button class="disc" id="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" id="ico"><path d="M8 5v14l11-7z"/></svg></button>
+ <div class="info"><p class="kick" id="kick">Choose a track</p><h2 id="ttl">Scan a QR code in your book</h2>
+  <div class="bar"><i id="prog"></i></div><div class="time"><span id="cur">0:00</span><span id="dur">0:00</span></div></div>
+ <div class="ctl"><button id="back">⟲ 5 s</button><button id="slow">Speed 1×</button><button id="next">Next track →</button></div>
+ <p class="tip">Tip: play once, then pause after each Korean line and repeat it out loud.</p>
+</section>
+
+<style>
+.day{margin:0 0 18px}.day h3{font-size:14px;margin:0 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.day a{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 8px;border-radius:10px;color:var(--ink);text-decoration:none}
+.day a:hover,.day a:focus-visible{background:var(--card)}.day a.cur{background:var(--ink);color:var(--bg)}
+.day a b{font-variant-numeric:tabular-nums;width:3.2em;flex:none}
+footer{margin-top:30px;font-size:12.5px;color:var(--mut)}
+</style>
+<nav id="list" aria-label="All tracks"></nav>
+<footer>Voices generated with Supertonic 3 (Supertone Inc., OpenRAIL-M license). © Learn Korean in 90 Days.</footer>
+<audio id="au" preload="metadata"></audio>
+</div>
+<script>
+{
+const T=[{"h": "d04-t01", "d": 4, "n": 1, "title": "Meet the consonants", "f": "audio/LK90_D04_T01_consonants.mp3"}, {"h": "d04-t02", "d": 4, "n": 2, "title": "Words from your table", "f": "audio/LK90_D04_T02_syllable-builder.mp3"}, {"h": "d04-t03", "d": 4, "n": 3, "title": "Your first words", "f": "audio/LK90_D04_T03_first-words.mp3"}, {"h": "d04-t04", "d": 4, "n": 4, "title": "Listen and circle", "f": "audio/LK90_D04_T04_listen-circle.mp3"}, {"h": "d04-t05", "d": 4, "n": 5, "title": "Speaking drill", "f": "audio/LK90_D04_T05_speaking-drill.mp3"}, {"h": "d22-t01", "d": 22, "n": 1, "title": "Dialogue at the cafe", "f": "audio/LK90_D22_T01_cafe-dialogue.mp3"}, {"h": "d22-t02", "d": 22, "n": 2, "title": "Role play: you are Emma", "f": "audio/LK90_D22_T02_role-play.mp3"}, {"h": "d22-t03", "d": 22, "n": 3, "title": "Key words", "f": "audio/LK90_D22_T03_key-words.mp3"}, {"h": "d22-t04", "d": 22, "n": 4, "title": "Ordering and counters", "f": "audio/LK90_D22_T04_ordering.mp3"}, {"h": "d22-t05", "d": 22, "n": 5, "title": "Prices in Korean money", "f": "audio/LK90_D22_T05_prices.mp3"}];
+const $=id=>document.getElementById(id), au=$('au');
+let i=-1, rate=1;
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const days=[...new Set(T.map(t=>t.d))];
+$('list').innerHTML=days.map(d=>'<div class="day"><h3>Day '+d+'</h3>'+T.map((t,k)=>t.d===d?'<a href="#'+t.h+'" data-k="'+k+'"><b>'+t.d+'.'+t.n+'</b><span></span></a>':'').join('')+'</div>').join('');
+document.querySelectorAll('#list a').forEach(a=>{a.querySelector('span').textContent=T[+a.dataset.k].title});
+function pick(k){ if(k<0||k>=T.length) return; i=k; const t=T[k];
+  au.src=t.f; au.playbackRate=rate; $('kick').textContent='Day '+t.d+' · Track '+t.d+'.'+t.n; $('ttl').textContent=t.title;
+  $('prog').style.width='0'; $('cur').textContent='0:00';
+  document.querySelectorAll('#list a').forEach(a=>a.classList.toggle('cur',+a.dataset.k===k)); setIcon(false); }
+function fromHash(){ const h=location.hash.slice(1).toLowerCase(); const k=T.findIndex(t=>t.h===h); pick(k>=0?k:0); }
+function setIcon(on){ $('ico').innerHTML=on?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>'; $('play').classList.toggle('on',on); $('play').setAttribute('aria-label',on?'Pause':'Play'); }
+$('play').addEventListener('click',()=>{ if(au.paused){ au.play().catch(()=>{}); } else au.pause(); });
+au.addEventListener('play',()=>setIcon(true)); au.addEventListener('pause',()=>setIcon(false));
+au.addEventListener('loadedmetadata',()=>$('dur').textContent=fmt(au.duration));
+au.addEventListener('timeupdate',()=>{ $('cur').textContent=fmt(au.currentTime); $('prog').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'; });
+au.addEventListener('ended',()=>setIcon(false));
+$('back').addEventListener('click',()=>{au.currentTime=Math.max(0,au.currentTime-5)});
+$('slow').addEventListener('click',()=>{ rate=rate===1?0.75:rate===0.75?1.25:1; au.playbackRate=rate; $('slow').textContent='Speed '+rate+'×'; });
+$('next').addEventListener('click',()=>{ const k=(i+1)%T.length; location.hash=T[k].h; });
+window.addEventListener('hashchange',fromHash); fromHash();
+}
+</script></body></html>
